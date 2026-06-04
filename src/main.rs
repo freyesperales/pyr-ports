@@ -1,4 +1,4 @@
-//! pyr-ports — TUI de control de puertos y procesos (Cold Fire / PyrOS).
+//! portwarden — TUI de control de puertos y procesos.
 
 mod app;
 mod firewall;
@@ -54,7 +54,7 @@ fn main() -> Result<()> {
     let res = run(&mut terminal);
     restore()?;
     if let Err(e) = res {
-        eprintln!("pyr-ports error: {e}");
+        eprintln!("portwarden error: {e}");
     }
     Ok(())
 }

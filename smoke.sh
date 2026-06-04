@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Smoke test + timing: arranca un listener y verifica que pyr-ports lo ve.
+# Smoke test + timing: arranca un listener y verifica que portwarden lo ve.
 set -uo pipefail
-BIN="$HOME/code/pyr-ports/target/release/pyr-ports"
+cd "$(dirname "$0")"
+BIN="./target/release/portwarden"
 
 python3 -m http.server 54321 >/dev/null 2>&1 &
 PORT_PID=$!

@@ -1,12 +1,12 @@
 [package]
-name = "pyr-ports"
+name = "portwarden"
 version = "0.1.0"
 edition = "2021"
-description = "TUI de control de puertos y procesos — Cold Fire / PyrOS"
+description = "TUI de control de puertos y procesos para devs y seguridad"
 license = "MIT"
 
 [[bin]]
-name = "pyr-ports"
+name = "portwarden"
 path = "src/main.rs"
 
 [dependencies]

@@ -1,21 +1,18 @@
 #!/usr/bin/env bash
-# Sincroniza el fuente desde el Desktop (Windows) a ~/code y compila en el
-# devShell de Nix de PyrOS (que provee cargo/rustc).
+# Compila portwarden en su propio entorno Nix (rustc/cargo vía shell.nix).
+# Si ya tienes cargo en el PATH, lo usa directo.
 set -euo pipefail
 
-export PATH="/nix/var/nix/profiles/default/bin:$PATH"
+cd "$(dirname "$0")"
 
-SRC="/mnt/c/Users/freye/Desktop/Hackathon/pyr-ports"
-DST="$HOME/code/pyr-ports"
-
-echo ">> sync $SRC -> $DST"
-mkdir -p "$DST/src"
-cp "$SRC/Cargo.toml" "$DST/Cargo.toml"
-cp "$SRC"/src/*.rs "$DST/src/"
-
-cd "$DST"
-echo ">> cargo build --release (vía nix develop ~/code/pyros)"
-nix develop "$HOME/code/pyros" --command cargo build --release
+if command -v cargo >/dev/null 2>&1; then
+  echo ">> cargo build --release (toolchain del sistema)"
+  cargo build --release
+else
+  echo ">> cargo build --release (nix-shell)"
+  export PATH="/nix/var/nix/profiles/default/bin:$PATH"
+  nix-shell --run "cargo build --release"
+fi
 
 echo ">> binario:"
-ls -lh "$DST/target/release/pyr-ports"
+ls -lh target/release/portwarden

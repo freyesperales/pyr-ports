@@ -24,7 +24,7 @@ pub fn render(f: &mut Frame, app: &mut App) {
 }
 
 fn render_title(f: &mut Frame, area: Rect, app: &App) {
-    let mut spans = theme::gradient("pyr-ports");
+    let mut spans = theme::gradient("portwarden");
     spans.push(Span::styled(
         format!("  ·  {} sockets", app.rows.len()),
         Style::default().fg(theme::DIM),

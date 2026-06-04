@@ -1,4 +1,4 @@
-//! Paleta Cold Fire (azul -> violeta). Sin naranja, sin emoji decorativo.
+//! Paleta del tema (azul -> violeta). Sin emoji decorativo.
 
 use ratatui::style::Color;
 use ratatui::text::Span;

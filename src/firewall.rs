@@ -1,10 +1,10 @@
 //! Bloqueo temporal de puertos. Backend dual: iptables (preferido) o nftables.
-//! Requiere root o sudo sin password (-n). En PyrOS el usuario es root soberano.
+//! Requiere root o sudo sin password (-n).
 
 use std::path::Path;
 use std::process::{Command, Output};
 
-const NFT_TABLE: &str = "pyr_ports";
+const NFT_TABLE: &str = "portwarden";
 
 enum Backend {
     Iptables(&'static str),

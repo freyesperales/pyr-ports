@@ -1,0 +1,20 @@
+[package]
+name = "pyr-ports"
+version = "0.1.0"
+edition = "2021"
+description = "TUI de control de puertos y procesos — Cold Fire / PyrOS"
+license = "MIT"
+
+[[bin]]
+name = "pyr-ports"
+path = "src/main.rs"
+
+[dependencies]
+ratatui = "0.28"
+crossterm = "0.28"
+anyhow = "1"
+libc = "0.2"
+
+[profile.release]
+opt-level = 2
+strip = true
